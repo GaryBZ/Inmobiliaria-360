@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  color: #172033;
+  background: #f7f8fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #f6bd60;
+  outline-offset: 2px;
+}
+
+.mat-mdc-form-field,
+.mat-mdc-form-field *:not(mat-icon),
+.mdc-button,
+.mdc-button *:not(mat-icon),
+.mat-toolbar,
+.mat-toolbar *:not(mat-icon),
+.mat-drawer,
+.mat-drawer *:not(mat-icon),
+.mat-mdc-card,
+.mat-mdc-card *:not(mat-icon),
+.mat-mdc-dialog-container,
+.mat-mdc-dialog-container *:not(mat-icon),
+.mat-mdc-select,
+.mat-mdc-select *:not(mat-icon),
+.mat-mdc-option,
+.mat-mdc-option *:not(mat-icon) {
+  font-family: 'DM Sans', 'Segoe UI', Arial, sans-serif !important;
+}
+
+mat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Material Icons' !important;
+  font-feature-settings: 'liga';
+  font-size: 24px;
+  font-style: normal;
+  font-weight: normal;
+  letter-spacing: normal;
+  line-height: 1;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}

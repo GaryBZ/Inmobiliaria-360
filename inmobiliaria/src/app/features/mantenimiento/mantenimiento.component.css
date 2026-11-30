@@ -1,0 +1,345 @@
+:host {
+  display: block;
+}
+.heading,
+.tabs,
+.panel,
+.records article {
+  background: #fff;
+  border: 1px solid #edf0f5;
+  border-radius: 1rem;
+}
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding: 1.6rem 1.8rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 10px 24px #17203308;
+}
+h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.06em;
+  margin: 0.2rem 0;
+}
+h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  margin-top: 0;
+}
+.eyebrow {
+  color: #b16b0b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.tabs {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+.tabs button {
+  background: transparent;
+  color: #7b8498;
+}
+.tabs button.selected {
+  background: #172033;
+  color: #fff;
+}
+.panel {
+  padding: 1.75rem;
+  box-shadow: 0 10px 24px #17203308;
+}
+.management-layout {
+  display: grid;
+  grid-template-columns: minmax(480px, 1.35fr) minmax(360px, .65fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+.form-panel,
+.records-panel {
+  background: #fff;
+  border: 1px solid #edf0f5;
+  border-radius: 1rem;
+  box-shadow: 0 10px 24px #17203308;
+}
+.form-panel {
+  padding: 1.5rem;
+}
+.records-panel {
+  min-width: 0;
+  padding: 1.25rem;
+}
+.panel-heading {
+  margin-bottom: 1.25rem;
+}
+.section-kicker {
+  margin: 0 0 .25rem;
+  color: #b16b0b;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.panel-heading h2 {
+  margin: 0;
+}
+button {
+  border: 0;
+  border-radius: 0.65rem;
+  background: #172033;
+  color: #fff;
+  padding: 0.72rem 1rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover {
+  transform: translateY(-1px);
+}
+button.secondary {
+  background: #e9edf4;
+  color: #536078;
+}
+button.danger {
+  background: #b42318;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.grid label {
+  min-width: 0;
+}
+.form-actions {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #edf0f5;
+}
+.form-actions button {
+  margin: 0;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-weight: 600;
+  color: #344054;
+  font-size: 0.88rem;
+}
+.check-control {
+  flex-direction: row !important;
+  align-items: center;
+  align-self: end;
+  min-height: 44px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #d8deea;
+  border-radius: 0.65rem;
+  background: #fbfcfe;
+}
+.check-control input {
+  width: 16px;
+  height: 16px;
+  accent-color: #172033;
+}
+input,
+select {
+  width: 100%;
+  border: 1px solid #d8deea;
+  border-radius: 0.65rem;
+  padding: 0.72rem;
+  font: inherit;
+  background: #fbfcfe;
+}
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 1.25rem 0;
+  border: 1px solid #e5e9f1;
+  border-radius: 0.75rem;
+  padding: 1.1rem;
+}
+fieldset legend {
+  padding: 0 0.45rem;
+  font-weight: 700;
+  color: #667085;
+}
+small,
+.error {
+  color: #b42318;
+}
+.message {
+  background: #e8f7ef;
+  color: #18794e;
+  padding: 0.8rem 1rem;
+  border-radius: 0.7rem;
+}
+.records {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  max-height: 760px;
+  overflow-y: auto;
+  padding-right: .25rem;
+}
+.records-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.records-heading h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.records-heading > span {
+  color: #7b8498;
+  font-size: .8rem;
+}
+.records article {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) auto;
+  align-items: center;
+  gap: .65rem 1rem;
+  padding: 1rem;
+}
+.records article .record-main {
+  grid-column: 1;
+  grid-row: 1;
+}
+.record-price {
+  grid-column: 1;
+  grid-row: 2;
+}
+.status-badge {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+}
+.record-actions {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: flex;
+  gap: .5rem;
+  margin-top: .15rem;
+}
+.record-actions button {
+  flex: 1;
+  margin: 0;
+}
+.record-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.record-main span,
+.record-price {
+  color: #7b8498;
+}
+.record-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.status-badge {
+  border-radius: 999px;
+  background: #eef1f5;
+  color: #667085;
+  padding: 0.38rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.status-badge.available {
+  background: #e8f7ef;
+  color: #18794e;
+}
+.empty {
+  border: 1px dashed #cbd3e1;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  text-align: center;
+  color: #7b8498;
+}
+@media (max-width: 1120px) {
+  .management-layout {
+    grid-template-columns: 1fr;
+  }
+  .records-panel {
+    margin-top: 0;
+  }
+  .records {
+    max-height: none;
+  }
+  .records article {
+    grid-template-columns: minmax(160px, 1fr) auto minmax(120px, auto);
+  }
+  .records article .record-main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .record-price {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .status-badge {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .record-actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .heading {
+    display: block;
+  }
+  .tabs {
+    overflow-x: auto;
+  }
+  .tabs button {
+    white-space: nowrap;
+  }
+  .panel {
+    padding: 1.1rem;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .form-panel,
+  .records-panel {
+    padding: 1.1rem;
+  }
+  .records article {
+    grid-template-columns: 1fr;
+  }
+  .records article .record-main,
+  .record-price,
+  .status-badge,
+  .record-actions {
+    grid-column: 1;
+  }
+  .records article .record-main { grid-row: 1; }
+  .record-price { grid-row: 2; }
+  .status-badge { grid-row: 3; justify-self: start; }
+  .record-actions { grid-row: 4; }
+  .records article {
+    flex-wrap: wrap;
+  }
+  .record-actions {
+    width: 100%;
+  }
+  .record-actions button {
+    flex: 1;
+  }
+  .form-actions {
+    flex-wrap: wrap;
+  }
+}

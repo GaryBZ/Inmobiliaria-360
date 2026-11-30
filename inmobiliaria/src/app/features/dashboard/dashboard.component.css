@@ -1,0 +1,113 @@
+:host {
+  display: block;
+}
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 2rem;
+}
+.heading a {
+  background: #172033;
+  color: #fff;
+  padding: 0.78rem 1.1rem;
+  border-radius: 0.7rem;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 8px 18px #1720331f;
+}
+.heading a:hover {
+  background: #e88900;
+}
+.eyebrow {
+  color: #b16b0b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.06em;
+  margin: 0.2rem 0;
+}
+.subtitle {
+  color: #7b8498;
+  margin: 0;
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+.kpis article {
+  background: #fff;
+  border: 1px solid #edf0f5;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 10px 24px #1720330b;
+}
+.kpis article:first-child {
+  background: #172033;
+  color: #fff;
+}
+.kpis article:first-child span {
+  color: #c8d0df;
+}
+.kpis span {
+  color: #7b8498;
+  font-size: 0.86rem;
+}
+.kpis strong {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.15rem;
+  letter-spacing: -0.05em;
+  color: #172033;
+  margin-top: 0.65rem;
+}
+.kpis article:first-child strong {
+  color: #fff;
+}
+.charts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.charts article {
+  background: #fff;
+  border: 1px solid #edf0f5;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  min-width: 0;
+  box-shadow: 0 10px 24px #17203308;
+}
+.charts h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.03rem;
+  margin: 0.1rem 0 1rem;
+}
+.chart-container {
+  height: 260px;
+  position: relative;
+}
+@media (max-width: 900px) {
+  .charts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .heading {
+    display: block;
+  }
+  .heading a {
+    display: inline-block;
+    margin-top: 1.25rem;
+  }
+  .charts {
+    grid-template-columns: 1fr;
+  }
+}

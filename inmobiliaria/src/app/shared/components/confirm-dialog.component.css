@@ -1,0 +1,3 @@
+:host { display: block; min-width: min(100%, 360px); }
+mat-dialog-content { color: #667085; line-height: 1.55; }
+mat-dialog-actions { gap: .5rem; padding-top: 1rem; }

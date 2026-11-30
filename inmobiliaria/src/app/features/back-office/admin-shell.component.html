@@ -1,0 +1,34 @@
+<mat-sidenav-container class="backoffice">
+  <mat-sidenav #drawer mode="side" opened class="sidebar">
+    <a class="brand" routerLink="/back-office/dashboard"><span class="brand-mark">IG</span><span>InmoGestión <b>360</b></span></a>
+    <p class="menu-caption">GESTIÓN</p>
+    <nav aria-label="Menú del Back Office">
+      <a routerLink="dashboard" routerLinkActive="active"><mat-icon>space_dashboard</mat-icon>Resumen</a>
+      <a routerLink="inmuebles" routerLinkActive="active"><mat-icon>home_work</mat-icon>Inmuebles</a>
+      <a routerLink="propietarios" routerLinkActive="active"><mat-icon>person</mat-icon>Propietarios</a>
+      <a routerLink="oficinas" routerLinkActive="active"><mat-icon>business</mat-icon>Oficinas</a>
+      <a routerLink="arrendatarios" routerLinkActive="active"><mat-icon>people</mat-icon>Arrendatarios</a>
+      <a routerLink="visitas" routerLinkActive="active"><mat-icon>event</mat-icon>Visitas</a>
+      <a routerLink="contratos" routerLinkActive="active"><mat-icon>description</mat-icon>Contratos</a>
+      <a routerLink="pagos" routerLinkActive="active"><mat-icon>payments</mat-icon>Pagos</a>
+      @if (user()?.role === 'ADMIN') { <a routerLink="garantias" routerLinkActive="active"><mat-icon>shield</mat-icon>Garantías</a> }
+      <a routerLink="consultas" routerLinkActive="active"><mat-icon>manage_search</mat-icon>Consultas</a>
+      <a routerLink="reportes" routerLinkActive="active"><mat-icon>bar_chart</mat-icon>Reportes</a>
+      @if (user()?.role === 'ADMIN') { <a routerLink="usuarios" routerLinkActive="active"><mat-icon>admin_panel_settings</mat-icon>Usuarios</a> }
+    </nav>
+    <div class="sidebar-bottom">
+      <span class="role-badge">{{ user()?.role ?? 'USUARIO' }}</span>
+      <span class="user-name">{{ user()?.nombres }} {{ user()?.apellidos }}</span>
+      <button mat-button (click)="logout()" aria-label="Cerrar sesión"><mat-icon>logout</mat-icon>Cerrar sesión</button>
+    </div>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <mat-toolbar class="topbar">
+      <button mat-icon-button (click)="drawer.toggle()" aria-label="Mostrar u ocultar el menú"><mat-icon>menu</mat-icon></button>
+      <span class="toolbar-title">Back Office</span>
+      <span class="toolbar-spacer"></span>
+      <span class="toolbar-user">{{ user()?.nombres }} {{ user()?.apellidos }}</span>
+    </mat-toolbar>
+    <main class="content"><router-outlet /></main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

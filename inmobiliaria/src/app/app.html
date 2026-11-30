@@ -1,0 +1,16 @@
+@if (showPublicNavigation()) {
+  <header class="topbar">
+    <a class="brand" routerLink="/back-office/dashboard" aria-label="InmoGestión 360, ir al dashboard"><span class="brand-mark">IG</span><span>InmoGestión <b>360</b></span></a>
+    <nav aria-label="Navegación principal">
+      <a routerLink="/back-office/dashboard" routerLinkActive="active">Resumen</a>
+      <a routerLink="/catalogo" routerLinkActive="active">Propiedades</a>
+      <a routerLink="/back-office/inmuebles" routerLinkActive="active">Gestión</a>
+      <a routerLink="/back-office" routerLinkActive="active">Back Office</a>
+      <a routerLink="/back-office/visitas" routerLinkActive="active">Visitas</a>
+      <a routerLink="/back-office/reportes" routerLinkActive="active">Reportes</a>
+    </nav>
+  </header>
+  <main class="page"><router-outlet /></main>
+} @else {
+  <router-outlet />
+}

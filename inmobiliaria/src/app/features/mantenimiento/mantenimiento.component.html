@@ -1,0 +1,258 @@
+<section class="heading">
+  <div>
+    <p class="eyebrow">Gestión de datos</p>
+    <h1>Administra tu operación</h1>
+  </div>
+  <p>Gestiona propiedades, propietarios y oficinas.</p>
+</section>
+
+@if (message()) {
+  <p class="message" [class.error]="isError()">{{ message() }}</p>
+}
+
+<div class="tabs" role="tablist" aria-label="Tipos de registros">
+  <button
+    type="button"
+    role="tab"
+    [class.selected]="tab() === 'inmuebles'"
+    [attr.aria-selected]="tab() === 'inmuebles'"
+    (click)="tab.set('inmuebles')"
+  >
+    Inmuebles
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [class.selected]="tab() === 'propietarios'"
+    [attr.aria-selected]="tab() === 'propietarios'"
+    (click)="tab.set('propietarios')"
+  >
+    Propietarios
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [class.selected]="tab() === 'oficinas'"
+    [attr.aria-selected]="tab() === 'oficinas'"
+    (click)="tab.set('oficinas')"
+  >
+    Oficinas
+  </button>
+</div>
+
+@if (tab() === 'inmuebles') {
+  <div class="management-layout">
+    <section class="panel form-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="section-kicker">Formulario</p>
+          <h2>{{ editingId() ? 'Editar inmueble' : 'Nuevo inmueble' }}</h2>
+        </div>
+      </div>
+      <form [formGroup]="propertyForm" (ngSubmit)="saveProperty()">
+        <div class="grid">
+          <label>Referencia <input formControlName="referencia" /></label>
+          <label
+            >Tipo
+            <select formControlName="tipo">
+              <option value="casa">Casa</option>
+              <option value="departamento">Departamento</option>
+              <option value="villa">Villa</option>
+              <option value="terreno">Terreno</option>
+              <option value="local-comercial">Local comercial</option>
+              <option value="oficina">Oficina</option>
+            </select>
+          </label>
+          <label
+            >Modalidad
+            <select formControlName="modalidad">
+              <option value="venta">Venta</option>
+              <option value="alquiler">Alquiler</option>
+              <option value="venta-alquiler">Venta y alquiler</option>
+            </select>
+          </label>
+          <label>Ciudad <input formControlName="ciudad" /></label>
+          <label>Cantón <input formControlName="canton" /></label>
+          <label>Zona <input formControlName="zona" /></label>
+          <label>Dirección <input formControlName="direccion" /></label>
+          <label>Superficie (m²) <input type="number" formControlName="superficie" /></label>
+          <label>Habitaciones <input type="number" formControlName="habitaciones" /></label>
+          <label>Baños <input type="number" formControlName="banos" /></label>
+          <label>Precio venta <input type="number" formControlName="precioVenta" /></label>
+          <label>Precio alquiler <input type="number" formControlName="precioAlquiler" /></label>
+          <label
+            >Estado
+            <select formControlName="estado">
+              <option value="disponible">Disponible</option>
+              <option value="reservado">Reservado</option>
+              <option value="vendido">Vendido</option>
+              <option value="alquilado">Alquilado</option>
+            </select>
+          </label>
+          <label
+            >Propietario
+            <select formControlName="propietarioId">
+              @for (owner of propietarios.propietarios(); track owner.id) {
+                <option [value]="owner.id">{{ owner.nombres }} {{ owner.apellidos }}</option>
+              }
+            </select>
+          </label>
+          <label
+            >Oficina
+            <select formControlName="oficinaId">
+              @for (office of oficinas.oficinas(); track office.id) {
+                <option [value]="office.id">{{ office.nombre }}</option>
+              }
+            </select>
+          </label>
+        </div>
+        @if (propertyForm.controls.tipo.value === 'villa') {
+          <fieldset>
+            <legend>Características de villa</legend>
+            <label><input type="checkbox" formControlName="piscina" /> Piscina</label>
+            <label><input type="checkbox" formControlName="jardin" /> Jardín</label>
+            <label
+              >Estacionamientos <input type="number" formControlName="estacionamientos"
+            /></label>
+          </fieldset>
+        }
+        @if (propertyForm.controls.tipo.value === 'local-comercial') {
+          <fieldset>
+            <legend>Características de local comercial</legend>
+            <label><input type="checkbox" formControlName="tieneBodega" /> Bodega</label>
+            <label
+              ><input type="checkbox" formControlName="tieneAcondicionamiento" />
+              Acondicionamiento</label
+            >
+            <label>Altura (m) <input type="number" formControlName="alturaLocalMetros" /></label>
+          </fieldset>
+        }
+        @if (propertyForm.controls.referencia.invalid && propertyForm.controls.referencia.touched) {
+          <small>La referencia es obligatoria.</small>
+        }
+        @if (propertyForm.controls.superficie.invalid && propertyForm.controls.superficie.touched) {
+          <small>La superficie debe ser mayor que cero.</small>
+        }
+        @if (
+          propertyForm.controls.precioVenta.invalid && propertyForm.controls.precioVenta.touched
+        ) {
+          <small>El precio de venta es obligatorio y no puede ser negativo.</small>
+        }
+        @if (
+          propertyForm.controls.precioAlquiler.invalid &&
+          propertyForm.controls.precioAlquiler.touched
+        ) {
+          <small>El precio de alquiler es obligatorio y no puede ser negativo.</small>
+        }
+        <div class="form-actions">
+          <button type="submit">Guardar inmueble</button>
+          <button type="button" class="secondary" (click)="resetProperty()">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="records-panel" aria-label="Inmuebles registrados">
+      <div class="records-heading">
+        <h3>Inmuebles registrados</h3>
+        <span>{{ inmuebles.inmuebles().length }} registros</span>
+      </div>
+      <div class="records">
+        @for (item of inmuebles.inmuebles(); track item.id) {
+          <article>
+            <div class="record-main">
+              <strong>{{ item.referencia }}</strong><span
+                >{{ item.tipo | titlecase }} · {{ item.ciudad }}</span
+              >
+            </div>
+            <span class="record-price">{{ price(item) }}</span>
+            <span class="status-badge" [class.available]="item.estado === 'disponible'">{{
+              item.estado | titlecase
+            }}</span>
+            <div class="record-actions">
+              <button type="button" (click)="editProperty(item)">Editar</button>
+              <button type="button" class="danger" (click)="deleteProperty(item)">Eliminar</button>
+            </div>
+          </article>
+        } @empty {
+          <p class="empty">No hay inmuebles registrados.</p>
+        }
+      </div>
+    </section>
+  </div>
+} @else if (tab() === 'propietarios') {
+  <section class="panel">
+    <h2>{{ ownerEditingId() ? 'Editar propietario' : 'Nuevo propietario' }}</h2>
+    <form [formGroup]="ownerForm" (ngSubmit)="saveOwner()">
+      <div class="grid">
+        <label>Nombres <input formControlName="nombres" /></label
+        ><label>Apellidos <input formControlName="apellidos" /></label>
+        <label>Identificación <input formControlName="identificacion" /></label
+        ><label>Teléfono <input formControlName="telefono" /></label>
+        <label>Email <input type="email" formControlName="email" /></label
+        ><label>Dirección <input formControlName="direccion" /></label>
+      </div>
+      <div class="form-actions"><button type="submit">Guardar propietario</button></div>
+    </form>
+    <div class="records">
+      <div class="records-heading">
+        <h3>Propietarios registrados</h3>
+        <span>{{ propietarios.propietarios().length }} registros</span>
+      </div>
+      @for (item of propietarios.propietarios(); track item.id) {
+        <article>
+          <div class="record-main">
+            <strong>{{ item.nombres }} {{ item.apellidos }}</strong
+            ><span>{{ item.email }}</span>
+          </div>
+          <div class="record-actions">
+            <button type="button" (click)="editOwner(item)">Editar</button>
+            <button type="button" class="danger" (click)="deleteOwner(item)">Eliminar</button>
+          </div>
+        </article>
+      } @empty {
+        <p class="empty">No hay propietarios registrados.</p>
+      }
+    </div>
+  </section>
+} @else {
+  <section class="panel">
+    <h2>{{ officeEditingId() ? 'Editar oficina' : 'Nueva oficina' }}</h2>
+    <form [formGroup]="officeForm" (ngSubmit)="saveOffice()">
+      <div class="grid">
+        <label>Nombre <input formControlName="nombre" /></label
+        ><label>Ciudad <input formControlName="ciudad" /></label>
+        <label>Dirección <input formControlName="direccion" /></label
+        ><label>Teléfono <input formControlName="telefono" /></label>
+        <label>Email <input type="email" formControlName="email" /></label>
+        <label class="check-control"
+          ><input type="checkbox" formControlName="custodiaLlaves" /><span
+            >Custodia de llaves</span
+          ></label
+        >
+      </div>
+      <div class="form-actions"><button type="submit">Guardar oficina</button></div>
+    </form>
+    <div class="records">
+      <div class="records-heading">
+        <h3>Oficinas registradas</h3>
+        <span>{{ oficinas.oficinas().length }} registros</span>
+      </div>
+      @for (item of oficinas.oficinas(); track item.id) {
+        <article>
+          <div class="record-main">
+            <strong>{{ item.nombre }}</strong><span>{{ item.ciudad }} · {{ item.direccion }}</span>
+          </div>
+          <span class="status-badge" [class.available]="item.custodiaLlaves">{{
+            item.custodiaLlaves ? 'Llaves en custodia' : 'Sin custodia'
+          }}</span>
+          <div class="record-actions">
+            <button type="button" (click)="editOffice(item)">Editar</button>
+            <button type="button" class="danger" (click)="deleteOffice(item)">Eliminar</button>
+          </div>
+        </article>
+      } @empty {
+        <p class="empty">No hay oficinas registradas.</p>
+      }
+    </div>
+  </section>
+}

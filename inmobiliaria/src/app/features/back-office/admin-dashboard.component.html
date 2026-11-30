@@ -1,0 +1,25 @@
+<section class="dashboard">
+  <div class="page-heading">
+    <div><p class="eyebrow">PANEL ADMINISTRATIVO</p><h1>Resumen general</h1><p class="subtitle">Indicadores en tiempo real de la operación.</p></div>
+  </div>
+  @if (loading()) {
+    <div class="loading"><mat-spinner diameter="38" /><span>Cargando indicadores…</span></div>
+  } @else if (error()) {
+    <mat-card class="error-card"><mat-icon>cloud_off</mat-icon><p>{{ error() }}</p></mat-card>
+  } @else if (summary(); as data) {
+    <div class="kpis">
+      <mat-card class="kpi"><span class="kpi-icon blue"><mat-icon>home_work</mat-icon></span><span class="kpi-label">Inmuebles</span><strong>{{ data.totalInmuebles }}</strong><small>{{ data.disponibles }} disponibles</small></mat-card>
+      <mat-card class="kpi"><span class="kpi-icon green"><mat-icon>key</mat-icon></span><span class="kpi-label">Ocupación</span><strong>{{ data.porcentajeOcupacion }}%</strong><small>{{ data.alquilados }} alquilados</small></mat-card>
+      <mat-card class="kpi"><span class="kpi-icon violet"><mat-icon>description</mat-icon></span><span class="kpi-label">Contratos activos</span><strong>{{ data.contratosActivos }}</strong><small>{{ data.contratosPorVencer }} próximos a vencer</small></mat-card>
+      <mat-card class="kpi"><span class="kpi-icon orange"><mat-icon>payments</mat-icon></span><span class="kpi-label">Ingresos del mes</span><strong>{{ data.ingresosMensuales | currency:'USD':'symbol':'1.0-0' }}</strong><small>{{ data.pagosPendientes }} pagos pendientes</small></mat-card>
+      <mat-card class="kpi"><span class="kpi-icon red"><mat-icon>warning</mat-icon></span><span class="kpi-label">Pagos vencidos</span><strong>{{ data.pagosVencidos }}</strong><small>{{ data.garantiasPorDevolver }} garantías por devolver</small></mat-card>
+    </div>
+    <div class="charts">
+      <mat-card class="chart-card"><h2>Ingresos · últimos seis meses</h2><div class="chart"><canvas #incomeChart aria-label="Gráfico de ingresos de los últimos seis meses"></canvas></div></mat-card>
+      <mat-card class="chart-card"><h2>Inmuebles por estado</h2><div class="chart"><canvas #statusChart aria-label="Distribución de inmuebles por estado"></canvas></div></mat-card>
+      <mat-card class="chart-card"><h2>Contratos por ciudad</h2><div class="chart"><canvas #cityChart aria-label="Contratos por ciudad"></canvas></div></mat-card>
+      <mat-card class="chart-card"><h2>Cobrado frente a pendiente</h2><div class="chart"><canvas #paymentChart aria-label="Valores cobrados frente a pendientes"></canvas></div></mat-card>
+      <mat-card class="chart-card"><h2>Inmuebles alquilados por oficina</h2><div class="chart"><canvas #officeChart aria-label="Inmuebles alquilados por oficina"></canvas></div></mat-card>
+    </div>
+  }
+</section>

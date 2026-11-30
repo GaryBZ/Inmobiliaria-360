@@ -1,0 +1,178 @@
+@if (requestedId()) {
+  @if (property(); as item) {
+    <section class="print-sheet">
+      <div class="print-actions no-print">
+        <a routerLink="/reportes">← Volver a reportes</a>
+        <button type="button" (click)="print()">Imprimir ficha</button>
+      </div>
+      <header>
+        <p class="eyebrow">Ficha de inmueble</p>
+        <h1>{{ item.referencia }}</h1>
+        <p>{{ item.direccion }}, {{ item.ciudad }}{{ item.zona ? ' · ' + item.zona : '' }}</p>
+      </header>
+      <div class="sheet-grid">
+        <section>
+          <h2>Datos generales</h2>
+          <dl>
+            <dt>Tipo</dt>
+            <dd>{{ item.tipo | titlecase }}</dd>
+            <dt>Modalidad</dt>
+            <dd>{{ item.modalidad | titlecase }}</dd>
+            <dt>Estado</dt>
+            <dd>{{ item.estado | titlecase }}</dd>
+            <dt>Superficie</dt>
+            <dd>{{ item.superficie }} m²</dd>
+            <dt>Precio de venta</dt>
+            <dd>{{ item.precioVenta ?? 'No aplica' }}</dd>
+            <dt>Precio de alquiler</dt>
+            <dd>{{ item.precioAlquiler ?? 'No aplica' }}</dd>
+          </dl>
+        </section>
+        <section>
+          <h2>Responsables</h2>
+          @if (owner(item.propietarioId); as responsible) {
+            <p>
+              <strong>Propietario:</strong> {{ responsible.nombres }} {{ responsible.apellidos
+              }}<br />{{ responsible.telefono }} · {{ responsible.email }}
+            </p>
+          } @else {
+            <p>Propietario no encontrado.</p>
+          }
+          @if (office(item.oficinaId); as responsibleOffice) {
+            <p>
+              <strong>Oficina:</strong> {{ responsibleOffice.nombre }}<br />{{
+                responsibleOffice.direccion
+              }}<br />Llaves:
+              {{ responsibleOffice.custodiaLlaves ? 'en custodia' : 'no en custodia' }}
+            </p>
+          } @else {
+            <p>Oficina no encontrada.</p>
+          }
+        </section>
+      </div>
+      <section>
+        <h2>Características</h2>
+        <ul>
+          <li>{{ item.habitaciones }} habitaciones y {{ item.banos }} baños</li>
+          @for (feature of item.caracteristicas; track feature) {
+            <li>{{ feature }}</li>
+          }
+          @if (item.tipo === 'villa') {
+            <li>
+              Piscina: {{ item.piscina ? 'sí' : 'no' }} · Jardín: {{ item.jardin ? 'sí' : 'no' }} ·
+              Estacionamientos: {{ item.estacionamientos }}
+            </li>
+          }
+          @if (item.tipo === 'local-comercial') {
+            <li>
+              Bodega: {{ item.tieneBodega ? 'sí' : 'no' }} · Acondicionamiento:
+              {{ item.tieneAcondicionamiento ? 'sí' : 'no' }} · Altura:
+              {{ item.alturaLocalMetros }} m
+            </li>
+          }
+        </ul>
+      </section>
+      <section>
+        <h2>Imágenes</h2>
+        <div class="images">
+          @for (picture of item.imagenes; track picture.id) {
+            <img [src]="picture.url" [alt]="picture.alt" (error)="fallback($event)" />
+          }
+        </div>
+      </section>
+      <section>
+        <h2>Visitas</h2>
+        @if (propertyVisits().length) {
+          @for (visit of propertyVisits(); track visit.id) {
+            <p>
+              {{ visit.fechaHora | date: 'medium' }} · {{ visit.estado | titlecase }} ·
+              {{ clientName(visit.clienteId) }}
+            </p>
+          }
+        } @else {
+          <p>No hay visitas registradas.</p>
+        }
+      </section>
+    </section>
+  } @else {
+    <section class="empty">
+      <h1>Inmueble no encontrado</h1>
+      <p>El identificador de la URL no corresponde a ningún registro.</p>
+      <a routerLink="/reportes">Volver a reportes</a>
+    </section>
+  }
+} @else {
+  <section class="heading">
+    <div>
+      <p class="eyebrow">Información para decidir</p>
+      <h1>Reportes y fichas</h1>
+    </div>
+    <p>{{ filtered().length }} inmuebles</p>
+  </section>
+
+  <section class="filters no-print">
+    <input
+      aria-label="Buscar en reportes"
+      placeholder="Buscar referencia o ciudad"
+      [value]="search()"
+      (input)="search.set(value($event))"
+    />
+    <select aria-label="Filtrar por ciudad" [value]="city()" (change)="city.set(value($event))">
+      <option value="">Todas las ciudades</option>
+      @for (item of cities(); track item) {
+        <option [value]="item">{{ item }}</option>
+      }
+    </select>
+    <select aria-label="Filtrar por tipo" [value]="type()" (change)="type.set(value($event))">
+      <option value="">Todos los tipos</option>
+      @for (item of types; track item) {
+        <option [value]="item">{{ item }}</option>
+      }
+    </select>
+    <select aria-label="Filtrar por estado" [value]="state()" (change)="state.set(value($event))">
+      <option value="">Todos los estados</option>
+      <option value="disponible">Disponible</option>
+      <option value="reservado">Reservado</option>
+      <option value="vendido">Vendido</option>
+      <option value="alquilado">Alquilado</option>
+    </select>
+    <button type="button" (click)="clear()">Limpiar</button>
+  </section>
+
+  @if (filtered().length) {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Referencia</th>
+            <th>Tipo</th>
+            <th>Ubicación</th>
+            <th>Estado</th>
+            <th>Precio</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of filtered(); track item.id) {
+            <tr>
+              <td>
+                <strong>{{ item.referencia }}</strong>
+              </td>
+              <td>{{ item.tipo | titlecase }}</td>
+              <td>{{ item.ciudad }}</td>
+              <td>
+                <span class="report-badge" [class.available]="item.estado === 'disponible'">{{
+                  item.estado | titlecase
+                }}</span>
+              </td>
+              <td>{{ item.precioVenta ?? item.precioAlquiler }}</td>
+              <td><a [routerLink]="['/reportes', item.id]">Ficha</a></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="empty">No existen inmuebles con los filtros seleccionados.</p>
+  }
+}

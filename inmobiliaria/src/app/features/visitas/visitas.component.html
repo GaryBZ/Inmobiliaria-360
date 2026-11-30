@@ -1,0 +1,110 @@
+<section class="heading">
+  <div>
+    <p class="eyebrow">Agenda comercial</p>
+    <h1>Coordina tus visitas</h1>
+  </div>
+  <p>Programa, reprograma y cancela visitas.</p>
+</section>
+
+@if (message()) {
+  <p class="message" [class.error]="isError()">{{ message() }}</p>
+}
+
+<section class="panel visit-form-panel">
+  <h2>{{ editingId() ? 'Reprogramar visita' : 'Programar visita' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <div class="grid">
+      <label
+        >Inmueble
+        <select formControlName="inmuebleId" aria-label="Inmueble de la visita">
+          @for (item of properties.inmuebles(); track item.id) {
+            <option [value]="item.id">{{ item.referencia }} - {{ item.ciudad }}</option>
+          }
+        </select>
+      </label>
+      <label
+        >Cliente
+        <select formControlName="clienteId" aria-label="Cliente de la visita">
+          @for (item of clients.clientes(); track item.id) {
+            <option [value]="item.id">{{ item.nombres }} {{ item.apellidos }}</option>
+          }
+        </select>
+      </label>
+      <label
+        >Fecha y hora
+        <input
+          type="datetime-local"
+          formControlName="fechaHora"
+          aria-label="Fecha y hora de la visita"
+        />
+      </label>
+      <label
+        >Estado
+        <select formControlName="estado" aria-label="Estado de la visita">
+          <option value="programada">Programada</option>
+          <option value="realizada">Realizada</option>
+          <option value="cancelada">Cancelada</option>
+        </select>
+      </label>
+      <label
+        >Observaciones
+        <input formControlName="observaciones" aria-label="Observaciones de la visita" />
+      </label>
+    </div>
+    <div class="form-actions">
+      <button type="submit">Guardar</button>
+      <button type="button" class="secondary" (click)="reset()">Limpiar</button>
+    </div>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Historial</h2>
+  <div class="filters">
+    <select
+      [value]="propertyFilter()"
+      (change)="propertyFilter.set(value($event))"
+      aria-label="Filtrar visitas por inmueble"
+    >
+      <option value="">Todos los inmuebles</option>
+      @for (item of properties.inmuebles(); track item.id) {
+        <option [value]="item.id">{{ item.referencia }}</option>
+      }
+    </select>
+    <select
+      [value]="clientFilter()"
+      (change)="clientFilter.set(value($event))"
+      aria-label="Filtrar visitas por cliente"
+    >
+      <option value="">Todos los clientes</option>
+      @for (item of clients.clientes(); track item.id) {
+        <option [value]="item.id">{{ item.nombres }} {{ item.apellidos }}</option>
+      }
+    </select>
+  </div>
+  <div class="records">
+    @for (item of history(); track item.id) {
+      <article>
+        <div class="visit-main">
+          <strong>{{ propertyName(item.inmuebleId) }}</strong>
+          <span>{{ clientName(item.clienteId) }} · {{ item.fechaHora | date: 'medium' }}</span>
+        </div>
+        <span
+          class="visit-badge"
+          [class.cancelled]="item.estado === 'cancelada'"
+          [class.done]="item.estado === 'realizada'"
+        >
+          {{ item.estado | titlecase }}
+        </span>
+        @if (item.estado !== 'cancelada') {
+          <div class="visit-actions">
+            <button type="button" (click)="reschedule(item)">Reprogramar</button>
+            <button type="button" class="danger" (click)="cancel(item)">Cancelar</button>
+          </div>
+        }
+      </article>
+    } @empty {
+      <p class="empty">No hay visitas para los filtros seleccionados.</p>
+    }
+  </div>
+</section>

@@ -1,0 +1,90 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f7f8fc;
+  color: #172033;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1rem max(5vw, 1.25rem);
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid #e8ebf2;
+  color: #172033;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(14px);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #172033;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand b {
+  color: #e88900;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 0.7rem;
+  color: #fff;
+  background: linear-gradient(135deg, #172033, #40506e);
+  font-size: 0.72rem;
+  letter-spacing: -0.06em;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+nav a {
+  color: #667085;
+  text-decoration: none;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.65rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+nav a.active,
+nav a:hover {
+  background: #fff3dc;
+  color: #a55d00;
+}
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2.5rem max(5vw, 1.25rem);
+}
+@media (max-width: 680px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  nav {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 0.15rem;
+  }
+  nav a {
+    white-space: nowrap;
+  }
+  .page {
+    padding-top: 1.5rem;
+  }
+}

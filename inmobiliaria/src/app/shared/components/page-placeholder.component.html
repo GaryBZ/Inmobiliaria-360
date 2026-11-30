@@ -1,0 +1,10 @@
+<section class="page-card">
+  <p class="eyebrow">InmoGestión 360</p>
+  <h1>{{ title() }}</h1>
+  <p>{{ description() }}</p>
+  @if (isNotFound()) {
+    <a routerLink="/dashboard">Volver al dashboard</a>
+  } @else {
+    <p class="status">Módulo preparado para la siguiente fase.</p>
+  }
+</section>

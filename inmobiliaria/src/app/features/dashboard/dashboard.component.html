@@ -1,0 +1,47 @@
+<section class="heading">
+  <div>
+    <p class="eyebrow">Vista general</p>
+    <h1>Todo bajo control</h1>
+    <p class="subtitle">Una vista clara de tu operación inmobiliaria.</p>
+  </div>
+  <a routerLink="/mantenimiento">+ Gestionar registros</a>
+</section>
+
+<section class="kpis" aria-label="Indicadores principales">
+  <article>
+    <span>Total inmuebles</span><strong>{{ total() }}</strong>
+  </article>
+  <article>
+    <span>Disponibles</span><strong>{{ available() }}</strong>
+  </article>
+  <article>
+    <span>En venta</span><strong>{{ forSale() }}</strong>
+  </article>
+  <article>
+    <span>En alquiler</span><strong>{{ forRent() }}</strong>
+  </article>
+  <article>
+    <span>Visitas</span><strong>{{ visits() }}</strong>
+  </article>
+</section>
+
+<section class="charts" aria-label="Gráficos de gestión">
+  <article>
+    <h2>Inmuebles por ciudad</h2>
+    <div class="chart-container">
+      <canvas #cityChart aria-label="Gráfico de inmuebles por ciudad"></canvas>
+    </div>
+  </article>
+  <article>
+    <h2>Inmuebles por tipo</h2>
+    <div class="chart-container">
+      <canvas #typeChart aria-label="Gráfico de inmuebles por tipo"></canvas>
+    </div>
+  </article>
+  <article>
+    <h2>Visitas por estado</h2>
+    <div class="chart-container">
+      <canvas #visitChart aria-label="Gráfico de visitas por estado"></canvas>
+    </div>
+  </article>
+</section>

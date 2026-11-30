@@ -1,0 +1,33 @@
+<section class="reports-page">
+  <header class="page-heading"><div><p class="eyebrow">BACK OFFICE</p><h1>{{ reportTitle() }}</h1><p class="subtitle">Ejecuta consultas del servidor y exporta los resultados.</p></div>
+    @if (currentReportHasExport()) {
+      <button mat-stroked-button (click)="export()" [disabled]="downloading()"><mat-icon>download</mat-icon>Exportar Excel</button>
+    }
+  </header>
+  <mat-card class="filter-card">
+    <div class="filter-grid">
+      <mat-form-field appearance="outline"><mat-label>Consulta</mat-label><mat-select [value]="reportKey()" (selectionChange)="selectReport($event.value)">
+        @for (report of availableReports(); track report.key) { <mat-option [value]="report.key">{{ report.label }}</mat-option> }
+      </mat-select></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Ciudad</mat-label><input matInput [formControl]="form.controls.ciudad"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Precio mínimo</mat-label><input matInput type="number" min="0" [formControl]="form.controls.precioMin"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Precio máximo</mat-label><input matInput type="number" min="0" [formControl]="form.controls.precioMax"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Desde</mat-label><input matInput type="date" [formControl]="form.controls.desde"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Hasta</mat-label><input matInput type="date" [formControl]="form.controls.hasta"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>ID del inmueble</mat-label><input matInput [formControl]="form.controls.inmuebleId"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>ID del arrendatario</mat-label><input matInput [formControl]="form.controls.arrendatarioId"></mat-form-field>
+    </div>
+    <div class="filter-actions"><button mat-flat-button color="primary" (click)="run()" [disabled]="loading()"><mat-icon>search</mat-icon>Ejecutar consulta</button><button mat-button (click)="form.reset({ ciudad: '', precioMin: null, precioMax: null, desde: '', hasta: '', inmuebleId: '', arrendatarioId: '' })">Limpiar filtros</button></div>
+  </mat-card>
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  <mat-card class="results-card">
+    <h2>Resultados</h2>
+    @if (loading()) { <div class="loading"><mat-spinner diameter="32" /><span>Consultando el servidor…</span></div> }
+    @else if (rows().length) {
+      <div class="table-scroll"><table><thead><tr>@for (column of columns(); track column) { <th>{{ column }}</th> }</tr></thead>
+        <tbody>@for (row of rows(); track $index) { <tr>@for (column of columns(); track column) { <td>{{ format(row[column]) }}</td> }</tr> }</tbody>
+      </table></div>
+    } @else if (searched()) { <p class="empty">La consulta no encontró resultados.</p> }
+    @else { <p class="empty">Selecciona los filtros y ejecuta una consulta.</p> }
+  </mat-card>
+</section>

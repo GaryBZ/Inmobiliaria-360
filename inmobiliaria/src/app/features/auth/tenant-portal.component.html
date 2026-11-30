@@ -1,0 +1,36 @@
+<main class="portal">
+  <header class="portal-header">
+    <a class="brand" routerLink="/mi-portal"><span class="brand-mark">IG</span>InmoGestión <b>360</b></a>
+    <div><span>{{ user()?.nombres }} {{ user()?.apellidos }}</span><button mat-button (click)="logout()" aria-label="Cerrar sesión"><mat-icon>logout</mat-icon>Salir</button></div>
+  </header>
+  <section class="intro"><p class="eyebrow">PORTAL DEL ARRENDATARIO</p><h1>Hola, {{ user()?.nombres }}</h1><p>Consulta tus contratos y el estado de tus pagos.</p></section>
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  @if (loading()) { <div class="loading"><mat-spinner diameter="38" /><span>Cargando tu información…</span></div> }
+  @else {
+    <section class="record-grid">
+      <mat-card class="record-card"><div class="card-title"><mat-icon>description</mat-icon><h2>Mis contratos</h2></div>
+        @if (contracts().length) {
+          <div class="table-scroll"><table mat-table [dataSource]="contracts()">
+            <ng-container matColumnDef="codigo"><th mat-header-cell *matHeaderCellDef>Código</th><td mat-cell *matCellDef="let row">{{ value(row, 'codigo') }}</td></ng-container>
+            <ng-container matColumnDef="periodo"><th mat-header-cell *matHeaderCellDef>Vigencia</th><td mat-cell *matCellDef="let row">{{ value(row, 'fechaInicio') | date:'mediumDate' }} — {{ value(row, 'fechaFin') | date:'mediumDate' }}</td></ng-container>
+            <ng-container matColumnDef="canon"><th mat-header-cell *matHeaderCellDef>Canon mensual</th><td mat-cell *matCellDef="let row">{{ amount(row, 'canonMensual') | currency:'USD':'symbol':'1.2-2' }}</td></ng-container>
+            <ng-container matColumnDef="estado"><th mat-header-cell *matHeaderCellDef>Estado</th><td mat-cell *matCellDef="let row">{{ value(row, 'estado') }}</td></ng-container>
+            <tr mat-header-row *matHeaderRowDef="['codigo','periodo','canon','estado']"></tr><tr mat-row *matRowDef="let row; columns: ['codigo','periodo','canon','estado']"></tr>
+          </table></div>
+        } @else { <p class="empty">No tienes contratos registrados.</p> }
+      </mat-card>
+      <mat-card class="record-card"><div class="card-title"><mat-icon>payments</mat-icon><h2>Mis pagos</h2></div>
+        @if (payments().length) {
+          <div class="table-scroll"><table mat-table [dataSource]="payments()">
+            <ng-container matColumnDef="codigo"><th mat-header-cell *matHeaderCellDef>Código</th><td mat-cell *matCellDef="let row">{{ value(row, 'codigo') }}</td></ng-container>
+            <ng-container matColumnDef="periodo"><th mat-header-cell *matHeaderCellDef>Período</th><td mat-cell *matCellDef="let row">{{ value(row, 'periodo') | date:'MMMM y' }}</td></ng-container>
+            <ng-container matColumnDef="vence"><th mat-header-cell *matHeaderCellDef>Vencimiento</th><td mat-cell *matCellDef="let row">{{ value(row, 'fechaVencimiento') | date:'mediumDate' }}</td></ng-container>
+            <ng-container matColumnDef="saldo"><th mat-header-cell *matHeaderCellDef>Saldo</th><td mat-cell *matCellDef="let row">{{ amount(row, 'saldoPendiente') | currency:'USD':'symbol':'1.2-2' }}</td></ng-container>
+            <ng-container matColumnDef="estado"><th mat-header-cell *matHeaderCellDef>Estado</th><td mat-cell *matCellDef="let row">{{ value(row, 'estado') }}</td></ng-container>
+            <tr mat-header-row *matHeaderRowDef="['codigo','periodo','vence','saldo','estado']"></tr><tr mat-row *matRowDef="let row; columns: ['codigo','periodo','vence','saldo','estado']"></tr>
+          </table></div>
+        } @else { <p class="empty">No tienes pagos registrados.</p> }
+      </mat-card>
+    </section>
+  }
+</main>

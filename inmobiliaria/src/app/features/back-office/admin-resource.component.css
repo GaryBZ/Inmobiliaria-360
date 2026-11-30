@@ -1,0 +1,41 @@
+:host { display: block; }
+.resource-page { display: grid; gap: 1rem; }
+.page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.eyebrow { margin: 0 0 .45rem; color: #a55d00; font-size: .68rem; font-weight: 800; letter-spacing: .13em; }
+h1 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.7rem, 3vw, 2.2rem); letter-spacing: -.05em; }
+.subtitle { margin: .45rem 0 0; color: #737e93; }
+.form-card, .table-card { padding: 1.1rem; border-radius: 1rem; }
+.action-card { display: grid; gap: .8rem; padding: 1.1rem; border-radius: 1rem; }
+.action-heading { display: flex; align-items: flex-start; justify-content: space-between; }
+.action-heading h2 { margin: 0; }
+.action-heading .eyebrow { margin-bottom: .35rem; }
+.action-heading .subtitle { margin: .35rem 0 0; font-size: .82rem; }
+.upload-row { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; }
+.upload-row input[type="file"] { max-width: 100%; color: #667085; font-size: .8rem; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .8rem; }
+.gallery figure { overflow: hidden; margin: 0; border: 1px solid #e8ebf2; border-radius: .8rem; background: #fff; }
+.gallery img { display: block; width: 100%; height: 130px; object-fit: cover; background: #f2f4f7; }
+.gallery figcaption { display: flex; align-items: center; justify-content: space-between; gap: .3rem; padding: .3rem .5rem; }
+.primary-badge { border-radius: 2rem; padding: .2rem .45rem; background: #fff0d6; color: #93600d; font-size: .68rem; font-weight: 700; }
+h2 { margin: 0 0 1rem; font-size: 1rem; }
+.form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .1rem .8rem; }
+.form-grid mat-form-field { width: 100%; }
+.form-actions { display: flex; gap: .6rem; padding: .2rem 0 .1rem; }
+.table-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.table-heading h2 { margin: 0 0 .7rem; }
+.search { width: min(100%, 300px); }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; }
+th { color: #737e93; font-size: .75rem; white-space: nowrap; }
+td { color: #344054; font-size: .82rem; }
+.actions { white-space: nowrap; }
+.empty { padding: 2rem; color: #737e93; text-align: center; }
+.loading { display: flex; justify-content: center; padding: .8rem; }
+.error { border-radius: .7rem; padding: .8rem 1rem; background: #fee4e2; color: #b42318; }
+.status-chip { display: inline-flex; border-radius: 2rem; padding: .28rem .6rem; background: #edf2ff; color: #344a7c; font-size: .73rem; font-weight: 700; }
+.status-activo, .status-pagado, .status-devuelta { background: #e4f5ee; color: #26734f; }
+.status-pendiente, .status-parcial, .status-retenida { background: #fff0d6; color: #93600d; }
+.status-cancelado, .status-vencido { background: #fde9e7; color: #a63d37; }
+.status-finalizado, .status-inactivo { background: #eef0f4; color: #667085; }
+@media (max-width: 850px) { .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .page-heading { align-items: flex-start; flex-direction: column; }.form-grid { grid-template-columns: 1fr; }.table-heading { align-items: flex-start; flex-direction: column; }.search { width: 100%; } }

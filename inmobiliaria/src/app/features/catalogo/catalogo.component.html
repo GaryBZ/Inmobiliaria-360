@@ -1,0 +1,246 @@
+@if (loading()) {
+  <p class="empty" role="status">Cargando inmuebles…</p>
+} @else if (error()) {
+  <section class="empty" role="alert">
+    <h1>No se pudo mostrar el catálogo</h1>
+    <p>{{ error() }}</p>
+    <a routerLink="/catalogo">Volver al catálogo</a>
+  </section>
+} @else if (requestedId() && !detail()) {
+  <section class="empty">
+    <h1>Inmueble no encontrado</h1>
+    <p>El identificador indicado en la URL no existe.</p>
+    <a routerLink="/catalogo">Volver al catálogo</a>
+  </section>
+} @else if (detail()) {
+  <section class="detail">
+    <a routerLink="/catalogo">← Volver al catálogo</a>
+    <h1>{{ detail()!.referencia }}</h1>
+    <div class="detail-grid">
+      <div>
+        <img
+          class="hero"
+          [src]="detail()!.imagenes[galleryIndex()]?.url || fallbackUrl"
+          [alt]="detail()!.imagenes[galleryIndex()]?.alt || detail()!.referencia"
+          (error)="fallback($event)"
+        />
+        <div class="thumbs">
+          @for (picture of detail()!.imagenes; track picture.id; let i = $index) {
+            <button type="button" (click)="galleryIndex.set(i)">
+              <img [src]="picture.url" [alt]="picture.alt" (error)="fallback($event)" />
+            </button>
+          }
+        </div>
+      </div>
+      <div>
+        <h2>{{ detail()!.tipo | titlecase }}</h2>
+        <p>{{ detail()!.direccion }}, {{ detail()!.ciudad }}</p>
+        <dl>
+          <dt>Superficie</dt>
+          <dd>{{ detail()!.superficie }} m²</dd>
+          <dt>Modalidad</dt>
+          <dd>{{ detail()!.modalidad | titlecase }}</dd>
+          <dt>Precio</dt>
+          <dd>{{ price(detail()!) }}</dd>
+          <dt>Disponibilidad</dt>
+          <dd>
+            <span class="availability" [class.reserved]="detail()!.estado !== 'disponible'">{{
+              detail()!.estado | titlecase
+            }}</span>
+          </dd>
+        </dl>
+        @if (detailOffice(); as responsible) {
+          <p>
+            <strong>Oficina responsable:</strong> {{ responsible.nombre }}. <strong>Llaves:</strong>
+            {{ responsible.custodiaLlaves ? 'en custodia' : 'no en custodia' }}.
+          </p>
+        }
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="heading">
+    <div>
+      <p class="eyebrow">Inventario disponible</p>
+      <h1>Encuentra tu próximo espacio</h1>
+    </div>
+    <p class="result-count">{{ filtered().length }} resultados</p>
+  </section>
+
+  <section class="filters" aria-label="Filtros de inmuebles">
+    <input
+      aria-label="Buscar inmuebles"
+      placeholder="Buscar referencia, tipo, ciudad..."
+      [value]="search()"
+      (input)="search.set(value($event))"
+    />
+    <select aria-label="Ciudad" [value]="city()" (change)="city.set(value($event))">
+      <option value="">Todas las ciudades</option>
+      @for (item of cities(); track item) {
+        <option [value]="item">{{ item }}</option>
+      }
+    </select>
+    <input
+      aria-label="Cantón"
+      placeholder="Cantón"
+      [value]="canton()"
+      (input)="canton.set(value($event))"
+    />
+    <input
+      aria-label="Zona"
+      placeholder="Zona"
+      [value]="zone()"
+      (input)="zone.set(value($event))"
+    />
+    <select aria-label="Tipo" [value]="type()" (change)="type.set(value($event))">
+      <option value="">Todos los tipos</option>
+      @for (item of types; track item) {
+        <option [value]="item">{{ item }}</option>
+      }
+    </select>
+    <select aria-label="Modalidad" [value]="mode()" (change)="mode.set(value($event))">
+      <option value="">Todas las modalidades</option>
+      <option value="venta">Venta</option>
+      <option value="alquiler">Alquiler</option>
+      <option value="venta-alquiler">Venta y alquiler</option>
+    </select>
+    <select
+      aria-label="Disponibilidad"
+      [value]="availability()"
+      (change)="availability.set(value($event))"
+    >
+      <option value="">Toda disponibilidad</option>
+      <option value="disponible">Disponible</option>
+      <option value="reservado">Reservado</option>
+      <option value="vendido">Vendido</option>
+      <option value="alquilado">Alquilado</option>
+      <option value="mantenimiento">En mantenimiento</option>
+    </select>
+    <input
+      aria-label="Precio mínimo"
+      type="number"
+      placeholder="Precio mínimo"
+      [value]="minPrice() ?? ''"
+      (input)="minPrice.set(number($event))"
+    />
+    <input
+      aria-label="Precio máximo"
+      type="number"
+      placeholder="Precio máximo"
+      [value]="maxPrice() ?? ''"
+      (input)="maxPrice.set(number($event))"
+    />
+    <input
+      aria-label="Superficie mínima"
+      type="number"
+      placeholder="Superficie mínima"
+      [value]="minSurface() ?? ''"
+      (input)="minSurface.set(number($event))"
+    />
+    <select aria-label="Ordenar" [value]="sort()" (change)="sort.set(value($event))">
+      <option value="">Ordenar...</option>
+      <option value="price-asc">Precio menor a mayor</option>
+      <option value="price-desc">Precio mayor a menor</option>
+      <option value="surface-asc">Superficie menor a mayor</option>
+      <option value="surface-desc">Superficie mayor a menor</option>
+    </select>
+    <button type="button" (click)="clear()">Limpiar filtros</button>
+  </section>
+
+  <div class="toolbar">
+    <span>Vista</span>
+    <div class="view-toggle">
+      <button
+        type="button"
+        [class.active]="view() === 'cards'"
+        (click)="view.set('cards')"
+        aria-label="Ver propiedades en tarjetas"
+      >
+        Tarjetas
+      </button>
+      <button
+        type="button"
+        [class.active]="view() === 'table'"
+        (click)="view.set('table')"
+        aria-label="Ver propiedades en tabla"
+      >
+        Tabla
+      </button>
+    </div>
+  </div>
+
+  @if (paged().length === 0) {
+    <p class="empty">No hay inmuebles que coincidan con los filtros.</p>
+  } @else if (view() === 'cards') {
+    <section class="cards">
+      @for (item of paged(); track item.id) {
+        <article class="card">
+          <img [src]="mainImage(item)" [alt]="item.referencia" (error)="fallback($event)" />
+          <div class="card-body">
+            <p class="eyebrow">{{ item.referencia }}</p>
+            <h2>{{ item.tipo | titlecase }}</h2>
+            <p class="location">{{ item.ciudad }} · {{ item.superficie }} m²</p>
+            <strong class="property-price">{{ price(item) }}</strong>
+            <div class="card-footer">
+              <span class="availability" [class.reserved]="item.estado !== 'disponible'">{{
+                item.estado | titlecase
+              }}</span>
+              <a [routerLink]="['/catalogo', item.id]"
+                >Ver detalle <span aria-hidden="true">→</span></a
+              >
+            </div>
+          </div>
+        </article>
+      }
+    </section>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Referencia</th>
+            <th>Tipo</th>
+            <th>Ubicación</th>
+            <th>Superficie</th>
+            <th>Modalidad</th>
+            <th>Precio</th>
+            <th>Estado</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of paged(); track item.id) {
+            <tr>
+              <td>
+                <strong>{{ item.referencia }}</strong>
+              </td>
+              <td>{{ item.tipo | titlecase }}</td>
+              <td>{{ item.ciudad }}</td>
+              <td>{{ item.superficie }} m²</td>
+              <td>{{ item.modalidad | titlecase }}</td>
+              <td>
+                <strong>{{ price(item) }}</strong>
+              </td>
+              <td>
+                <span class="availability" [class.reserved]="item.estado !== 'disponible'">{{
+                  item.estado | titlecase
+                }}</span>
+              </td>
+              <td><a [routerLink]="['/catalogo', item.id]">Detalle</a></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <nav class="pagination" aria-label="Paginación del catálogo">
+    @if (page() > 1) {
+      <button type="button" (click)="page.update((p) => p - 1)">Anterior</button>
+    }
+    <span>Página {{ page() }} de {{ pages() }}</span>
+    @if (page() < pages()) {
+      <button type="button" (click)="page.update((p) => p + 1)">Siguiente</button>
+    }
+  </nav>
+}

@@ -1,0 +1,155 @@
+:host {
+  display: block;
+}
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+.eyebrow {
+  color: #b16b0b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.heading h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.06em;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  background: #fff;
+  border: 1px solid #edf0f5;
+  padding: 1rem;
+  border-radius: 1rem;
+  margin: 1.5rem 0;
+}
+.filters input,
+.filters select,
+.filters button,
+.print-actions button {
+  padding: 0.7rem;
+  border: 1px solid #d8deea;
+  border-radius: 0.65rem;
+  background: #fbfcfe;
+}
+.filters button,
+.print-actions button {
+  background: #172033;
+  color: #fff;
+  cursor: pointer;
+}
+.table-wrap {
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #edf0f5;
+  border-radius: 1rem;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.9rem;
+  border-bottom: 1px solid #edf0f5;
+}
+th {
+  background: #f7f8fc;
+  color: #667085;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+a {
+  color: #a55d00;
+  font-weight: 700;
+}
+.report-badge {
+  display: inline-flex;
+  border-radius: 999px;
+  background: #fff3dc;
+  color: #a55d00;
+  padding: 0.34rem 0.58rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.report-badge.available {
+  background: #e8f7ef;
+  color: #18794e;
+}
+.empty {
+  background: #fff;
+  text-align: center;
+  padding: 3rem;
+  border-radius: 1rem;
+  border: 1px dashed #cbd3e1;
+}
+.print-sheet {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 1rem;
+  border: 1px solid #edf0f5;
+}
+.print-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+.sheet-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+dt {
+  font-weight: 700;
+  color: #667085;
+  margin-top: 0.7rem;
+}
+dd {
+  margin: 0.2rem 0;
+}
+.images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.images img {
+  width: 220px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 0.65rem;
+}
+@media (max-width: 650px) {
+  .heading,
+  .sheet-grid {
+    display: block;
+  }
+  .sheet-grid section {
+    margin-bottom: 1.5rem;
+  }
+  .print-sheet {
+    padding: 1rem;
+  }
+}
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-sheet {
+    box-shadow: none;
+    padding: 0;
+    border: 0;
+  }
+  .images img {
+    break-inside: avoid;
+  }
+  body {
+    background: #fff;
+  }
+}
