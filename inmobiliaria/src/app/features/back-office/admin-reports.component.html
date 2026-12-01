@@ -24,9 +24,18 @@
     <h2>Resultados</h2>
     @if (loading()) { <div class="loading"><mat-spinner diameter="32" /><span>Consultando el servidor…</span></div> }
     @else if (rows().length) {
-      <div class="table-scroll"><table><thead><tr>@for (column of columns(); track column) { <th>{{ column }}</th> }</tr></thead>
-        <tbody>@for (row of rows(); track $index) { <tr>@for (column of columns(); track column) { <td>{{ format(row[column]) }}</td> }</tr> }</tbody>
-      </table></div>
+      <div class="result-list">
+        @for (row of rows(); track $index) {
+          <article class="result-record">
+            @for (column of columns(); track column) {
+              <div class="result-field">
+                <span class="result-label">{{ column }}</span>
+                <span class="result-value">{{ format(row[column]) }}</span>
+              </div>
+            }
+          </article>
+        }
+      </div>
     } @else if (searched()) { <p class="empty">La consulta no encontró resultados.</p> }
     @else { <p class="empty">Selecciona los filtros y ejecuta una consulta.</p> }
   </mat-card>
